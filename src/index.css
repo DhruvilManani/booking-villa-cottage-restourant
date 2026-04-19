@@ -31,8 +31,9 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
 }
 
 body {
@@ -73,38 +74,38 @@ img {
 
 /* Fluid Typography */
 .heading-jumbo {
-  font-size: clamp(4rem, 10vw, 9rem);
+  font-size: clamp(2.5rem, 10vw, 9rem);
   line-height: 0.95;
   letter-spacing: -0.03em;
 }
 
 .heading-1 {
-  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-size: clamp(2.25rem, 6vw, 5.5rem);
   line-height: 1.05;
 }
 
 .heading-2 {
-  font-size: clamp(2.5rem, 4.5vw, 4rem);
+  font-size: clamp(1.85rem, 4.5vw, 4rem);
 }
 
 .heading-3 {
-  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-size: clamp(1.5rem, 3vw, 2.75rem);
 }
 
 .text-overline {
   font-family: var(--font-sans);
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   text-transform: uppercase;
-  letter-spacing: 0.4em;
+  letter-spacing: 0.3em;
   font-weight: 500;
   color: var(--color-gold);
   display: inline-block;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .text-body {
-  font-size: clamp(1.05rem, 1.25vw, 1.25rem);
-  line-height: 1.8;
+  font-size: clamp(0.95rem, 1.1vw, 1.15rem);
+  line-height: 1.7;
   color: var(--color-text-light);
   font-weight: 300;
 }
@@ -146,6 +147,14 @@ img {
   box-shadow: 0 15px 30px rgba(194, 168, 120, 0.3);
 }
 
+@media (max-width: 480px) {
+  .btn {
+    padding: 1rem 2rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+  }
+}
+
 .btn-outline {
   border: 1.5px solid rgba(255, 255, 255, 0.5);
   /* Thicker and more opaque to fix the line glitch */
@@ -183,14 +192,13 @@ img {
 }
 
 .section {
-  padding: clamp(6rem, 10vw, 10rem) 0;
-  /* Reduced from 15rem for better visual rhythm */
+  padding: clamp(4rem, 8vw, 10rem) 0;
   scroll-margin-top: 80px;
-  /* Account for sticky navbar */
 }
 
 .section-full {
   height: 100vh;
+  min-height: 600px;
 }
 
 /* Reveal System v2 */
@@ -222,8 +230,7 @@ img {
   top: 0;
   left: 0;
   width: 100%;
-  padding: 2.5rem 10%;
-  /* Increased side padding to 10% to push logo/button further out */
+  padding: 2.5rem 6%;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -232,7 +239,7 @@ img {
 }
 
 .navbar.scrolled {
-  padding: 1.5rem 10%;
+  padding: 1.25rem 6%;
   background-color: var(--color-glass);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(0, 0, 0, 0.03);
@@ -241,11 +248,12 @@ img {
 
 .navbar-logo {
   font-family: var(--font-serif);
-  font-size: 1.75rem;
-  letter-spacing: 0.15em;
+  font-size: clamp(1.2rem, 3vw, 1.75rem);
+  letter-spacing: 0.1em;
   color: var(--color-white);
   text-transform: uppercase;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .navbar.scrolled .navbar-logo {
@@ -450,13 +458,13 @@ img {
 }
 
 .hero-title {
-  margin-bottom: 3rem;
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
   color: var(--color-white);
 }
 
 .hero-description {
   max-width: 700px;
-  margin: 0 auto 5rem;
+  margin: 0 auto clamp(2rem, 6vw, 5rem);
   color: rgba(255, 255, 255, 0.8);
   font-weight: 300;
   letter-spacing: 0.02em;
@@ -464,8 +472,24 @@ img {
 
 .hero-actions {
   display: flex;
-  gap: 2.5rem;
+  gap: 1.5rem;
   justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    width: 100%;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .hero-actions .btn {
+    width: 100%;
+  }
 }
 
 .scroll-indicator {
@@ -620,7 +644,7 @@ img {
 .about-editorial {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
-  gap: 10rem;
+  gap: clamp(3rem, 8vw, 10rem);
   align-items: center;
 }
 
@@ -731,9 +755,9 @@ img {
 .narrative-pillars-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  margin-bottom: 5rem;
-  padding: 4rem 0;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-bottom: 3rem;
+  padding: clamp(2rem, 5vw, 4rem) 0;
   border-top: 1px solid rgba(0, 0, 0, 0.06);
 }
 
@@ -916,7 +940,7 @@ img {
 /* Restaurant - Moody Fine Dining v2 */
 .restaurant {
   background-color: var(--color-charcoal);
-  padding: clamp(10rem, 20vw, 20rem) 0;
+  padding: clamp(6rem, 15vw, 20rem) 0;
   position: relative;
   overflow: hidden;
 }
@@ -924,7 +948,7 @@ img {
 .rest-editorial-grid {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
-  gap: 10rem;
+  gap: clamp(3rem, 8vw, 10rem);
   align-items: center;
 }
 
@@ -1748,7 +1772,7 @@ img {
 .navbar-actions {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .menu-toggle {
@@ -1757,7 +1781,9 @@ img {
   border: none;
   color: var(--color-white);
   cursor: pointer;
-  z-index: 101;
+  z-index: 1001;
+  padding: 0.5rem;
+  line-height: 0;
 }
 
 .navbar.scrolled .menu-toggle {
@@ -1768,45 +1794,48 @@ img {
   position: fixed;
   inset: 0;
   background-color: var(--color-ivory);
-  z-index: 1000;
+  z-index: 2000;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s ease;
+  visibility: hidden;
+  transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .mobile-menu.open {
   opacity: 1;
-  pointer-events: auto;
+  visibility: visible;
 }
 
 .close-menu {
   position: absolute;
-  top: 1.5rem;
-  right: 5%;
+  top: 2.5rem;
+  right: 6%;
   background: none;
   border: none;
   color: var(--color-charcoal);
   cursor: pointer;
+  z-index: 2001;
 }
 
 .mobile-menu-links {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
+  gap: 1.5rem;
+  width: 100%;
 }
 
 .mobile-link {
   font-family: var(--font-serif);
   font-size: 2rem;
   color: var(--color-charcoal);
+  text-decoration: none;
   opacity: 0;
   transform: translateY(20px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .mobile-menu.open .mobile-link {
@@ -1814,8 +1843,14 @@ img {
   transform: translateY(0);
 }
 
+.mobile-link.active {
+  color: var(--color-gold);
+}
+
 .mobile-book-btn {
-  margin-top: 2rem;
+  margin-top: 2.5rem;
+  width: 80% !important;
+  max-width: 300px;
 }
 
 @media (max-width: 1024px) {
@@ -1826,13 +1861,13 @@ img {
 
 @media (max-width: 768px) {
 
-  .navbar-links,
-  .navbar>.navbar-btn {
+  .navbar>.navbar-actions>.navbar-btn {
     display: none;
   }
 
   .menu-toggle {
     display: block;
+    margin-left: auto;
   }
 
   .showcase-card,
@@ -2515,17 +2550,86 @@ img {
   color: var(--color-gold);
 }
 
+/* Consolidated Responsiveness Overrides */
 @media (max-width: 1200px) {
+  .container {
+    padding: 0 5%;
+  }
+
   .footer-upper {
     grid-template-columns: 1fr 1fr;
-    gap: 6rem;
+    gap: 4rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .section {
+    padding: clamp(4rem, 10vw, 8rem) 0;
+  }
+
+  .about-editorial,
+  .rest-editorial-grid,
+  .contact-editorial,
+  .villa-editorial,
+  .cottage-editorial {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+
+  .editorial-main-frame,
+  .rest-image-large,
+  .villa-image-wrap,
+  .cottage-image-wrap {
+    aspect-ratio: 16/9;
+    width: 100%;
+  }
+
+  .editorial-sub-frame,
+  .brand-stamp {
+    display: none;
+  }
+
+  .gallery-masonry-luxury {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 300px;
   }
 }
 
 @media (max-width: 768px) {
+  .navbar {
+    padding: 1.5rem 6%;
+  }
+
+  .navbar.scrolled {
+    padding: 1rem 6%;
+  }
+
+  .hero-content {
+    padding: 0 4%;
+  }
+
+  .acc-grid,
+  .exp-grid,
+  .experiences-grid,
+  .testimonials-grid-luxury,
+  .footer-grid,
   .footer-upper {
     grid-template-columns: 1fr;
-    gap: 5rem;
+    gap: 3rem;
+  }
+
+  .gallery-masonry-luxury {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .gallery-item-luxury {
+    height: 350px !important;
+  }
+
+  .footer-logo {
+    font-size: 2rem;
   }
 
   .footer-lower {
@@ -2534,7 +2638,63 @@ img {
     text-align: center;
   }
 
-  .footer-logo {
-    font-size: 2rem;
+  .footer-legal-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .btn {
+    padding: 1.1rem 2.5rem;
+    font-size: 0.65rem;
+    width: 100%;
+  }
+
+  .acc-overlay,
+  .gallery-item-overlay,
+  .experience-content-minimal {
+    padding: 2rem;
+  }
+
+  .meta-item {
+    font-size: 0.75rem;
+  }
+
+  .price-value {
+    font-size: 1.75rem;
+  }
+  
+  .narrative-pillars-grid,
+  .villa-amenities,
+  .cottage-amenities {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 6%;
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+
+  .heading-jumbo {
+    font-size: 2.5rem;
+  }
+
+  .heading-1 {
+    font-size: 2.25rem;
+  }
+
+  .hero-top-tag {
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.3em;
+  }
+
+  .footer-social-wrap {
+    justify-content: center;
   }
 }
